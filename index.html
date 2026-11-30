@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASAS Ganjil 2026/2027 - Matematika Kelas V</title>
+<style>
+@font-face{font-family:"Arial Nova Cond";src:local("Arial Nova Cond"),local("Arial");}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:"Arial Nova Cond",Arial,sans-serif}
+button,input{font:inherit}
+.screen{display:none;min-height:100vh}.screen.active{display:flex}
+#login{align-items:center;justify-content:center;padding:24px}
+.panel{background:#fff;border-radius:16px;box-shadow:0 8px 30px #17203318;padding:30px;width:min(760px,100%)}
+.heading{text-align:center;line-height:1.55;margin-bottom:26px}
+.heading .main{font-size:25px;font-weight:800;letter-spacing:.3px}
+.heading .school{font-size:22px;font-weight:700}
+.heading .year{font-size:20px;font-weight:700}
+.form-grid{display:grid;gap:14px;max-width:480px;margin:0 auto}
+.field label{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.field input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+.primary{background:#1d4ed8;color:white;border:0;border-radius:9px;padding:12px 20px;font-weight:700;cursor:pointer}
+.primary:hover{background:#1e40af}.secondary{background:#e2e8f0;color:#1e293b;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;font-weight:700}
+.error{color:#b91c1c;text-align:center;font-weight:700;min-height:22px}
+.credit{text-align:right;font-size:13px;color:#64748b;margin-top:26px}
+#exam{display:block;padding:0 0 30px}
+.topbar{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 10px #00000012;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar strong{font-size:17px}.timer{font-weight:800;color:#b91c1c;background:#fee2e2;padding:8px 12px;border-radius:8px}
+.exam-layout{max-width:1180px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.question-card,.nav-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px #1720330d}
+.q-meta{font-size:13px;color:#64748b;font-weight:700;margin-bottom:14px}
+.stimulus,.question-text,.instruction,.options,.statement-table{font-family:Arial,sans-serif;font-size:11pt;line-height:1.55}
+.stimulus{margin:12px 0;padding:12px;background:#f8fafc;border-left:4px solid #93c5fd;border-radius:5px}
+.source{font:italic 8pt Arial,sans-serif;color:#475569;margin-top:8px}
+.source a{color:#075fc7}
+.question-text{font-weight:600;margin:12px 0 16px}
+.instruction{font-weight:700;color:#334155;margin:8px 0 12px}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:11px;border:1px solid #cbd5e1;border-radius:9px;padding:11px;cursor:pointer;background:#fff}
+.option:hover{border-color:#60a5fa;background:#f8fbff}
+.option.selected{border-color:#2563eb;background:#eff6ff}
+.choice-mark{flex:0 0 26px;width:26px;height:26px;border:2px solid #64748b;display:grid;place-items:center;color:#64748b;font-weight:700}
+.choice-mark.radio{border-radius:50%}.selected .choice-mark{background:#2563eb;border-color:#2563eb;color:white}
+.choice-mark.check{border-radius:5px}.option-text{padding-top:2px}
+.nav-card{position:sticky;top:78px}
+.nav-title{font-weight:800;margin-bottom:12px}
+.number-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.num{border:0;border-radius:7px;padding:10px 0;background:#e2e8f0;color:#334155;font-weight:800;cursor:pointer}
+.num.answered{background:#16a34a;color:#fff}.num.current{outline:3px solid #2563eb;outline-offset:1px}
+.num.flagged{background:#f59e0b;color:#1f2937}
+.legend{font-size:12px;color:#475569;display:grid;gap:6px;margin-top:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px}
+.actions-right{display:flex;gap:9px}
+.finish{background:#15803d;color:white;border:0;border-radius:9px;padding:11px 18px;font-weight:800;cursor:pointer}
+.statement-table{width:100%;border-collapse:collapse;margin-top:12px}
+.statement-table th,.statement-table td{border:1px solid #94a3b8;padding:9px;text-align:left}
+.statement-table th{background:#eaf1f8}
+.statement-table th:not(:first-child),.statement-table td:not(:first-child){text-align:center;width:74px}
+.statement-table input{width:17px;height:17px;accent-color:#2563eb;cursor:pointer}
+.diagram{display:block;max-width:100%;height:auto;margin:12px auto}
+#result{align-items:center;justify-content:center;padding:24px}
+.result-card{text-align:center;max-width:700px}
+.result-card h1{color:#15803d;font-size:34px}
+.score{font-size:54px;font-weight:900;color:#1d4ed8;margin:18px}
+.modal-backdrop{position:fixed;inset:0;background:#0f172acc;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal-backdrop.show{display:flex}
+.modal{background:white;border-radius:16px;padding:26px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0005}
+.modal h2{margin-top:0}.identity-box{background:#f1f5f9;padding:12px;border-radius:8px;line-height:1.7}
+.modal li{margin:9px 0}.modal .primary{display:block;margin:22px 0 0 auto}
+@media(max-width:800px){.exam-layout{grid-template-columns:1fr}.nav-card{position:static;grid-row:1}.number-grid{grid-template-columns:repeat(10,1fr)}.topbar{padding:10px 13px}.topbar strong{font-size:14px}.question-card{padding:16px}}
+@media(max-width:430px){.number-grid{grid-template-columns:repeat(5,1fr)}.heading .main{font-size:20px}.heading .school{font-size:18px}.heading .year{font-size:17px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<section id="login" class="screen active">
+ <div class="panel">
+  <div class="heading">
+   <div class="main">ASESMEN SUMATIF AKHIR SEMESTER (ASAS) GANJIL</div>
+   <div class="school">UPT SD NEGERI NGARUM</div>
+   <div class="year">TAHUN PELAJARAN 2026/2027</div>
+  </div>
+  <form id="identityForm" class="form-grid">
+   <div class="field"><label for="nama">Nama</label><input id="nama" required autocomplete="name" placeholder="Masukkan nama lengkap"></div>
+   <div class="field"><label for="nisn">NISN</label><input id="nisn" required inputmode="numeric" placeholder="Masukkan NISN"></div>
+   <div class="field"><label for="token">Token</label><input id="token" required autocomplete="off" placeholder="Masukkan token ujian"></div>
+   <div class="error" id="loginError" role="alert"></div>
+   <button class="primary" type="submit">Masuk</button>
+  </form>
+  <div class="credit">Dibuat oleh: Yuli Astutik</div>
+ </div>
+</section>
+
+<section id="exam" class="screen">
+ <header class="topbar"><strong>ASAS GANJIL • MATEMATIKA KELAS V</strong><div class="timer" id="timer">75:00</div></header>
+ <div class="exam-layout">
+  <main class="question-card" id="questionArea"></main>
+  <aside class="nav-card">
+   <div class="nav-title">Nomor Soal</div>
+   <div class="number-grid" id="numberGrid"></div>
+   <div class="legend">
+    <div><span class="dot" style="background:#2563eb"></span>Soal dibuka</div>
+    <div><span class="dot" style="background:#16a34a"></span>Sudah dijawab</div>
+    <div><span class="dot" style="background:#f59e0b"></span>Ragu-ragu</div>
+    <div><span class="dot" style="background:#e2e8f0"></span>Belum dijawab</div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section id="result" class="screen">
+ <div class="panel result-card">
+  <h1>Selamat!</h1>
+  <p>Anda telah menyelesaikan <strong>ASESMEN SUMATIF AKHIR SEMESTER (ASAS) GANJIL</strong>.</p>
+  <p>Nilai yang anda dapatkan adalah</p>
+  <div class="score" id="finalScore">0,00</div>
+  <p id="resultName"></p>
+  <button class="primary" onclick="location.reload()">Selesai</button>
+ </div>
+</section>
+
+<div class="modal-backdrop" id="instructionModal">
+ <div class="modal">
+  <h2>Konfirmasi Identitas & Petunjuk Pengerjaan</h2>
+  <div class="identity-box" id="identitySummary"></div>
+  <ol>
+   <li>Soal terdiri dari 25 butir soal dengan waktu mengerjakan maksimal 75 menit.</li>
+   <li>Periksa Kembali jawaban Anda. Pastikan Anda menjawab dengan benar.</li>
+  </ol>
+  <p><strong>Selamat mengerjakan!</strong></p>
+  <button class="primary" id="startExam">Saya Mengerti, Saya Siap Mengerjakan</button>
+ </div>
+</div>
+
+<script>
+const questions = [
+{type:"single",text:"Keluarga Pak Hendra melakukan perjalanan dari Tuban menuju Malang melewati tiga ruas jalan tol. Tarif ruas tol pertama adalah Rp24.500,00, ruas tol kedua Rp38.000,00, dan ruas tol ketiga Rp19.500,00. Jumlah keseluruhan tarif tol yang harus dibayar Pak Hendra adalah ....",opts:["Rp81.000,00","Rp82.000,00","Rp83.000,00","Rp84.000,00"],key:[1]},
+{type:"single",text:"Untuk mengikuti lomba olimpiade tingkat provinsi, rombongan siswa UPT SDN Ngarum menyewa bus dengan biaya perjalanan sekali jalan sebesar Rp1.450.000,00. Jika rombongan tersebut melakukan perjalanan pergi dan pulang menggunakan bus yang sama dengan tarif tetap, maka jumlah biaya keseluruhan sewa bus adalah ....",opts:["Rp2.800.000,00","Rp2.850.000,00","Rp2.900.000,00","Rp2.950.000,00"],key:[2]},
+{type:"single",text:"Dalam kegiatan gerakan literasi SD, kelas V-A mengumpulkan 145 buku cerita, kelas V-B mengumpulkan 168 buku cerita, dan kelas V-C mengumpulkan 137 buku cerita. Jumlah seluruh buku cerita yang berhasil dikumpulkan dari ketiga kelas tersebut adalah ....",opts:["440 buku","450 buku","460 buku","470 buku"],key:[1]},
+{type:"single",text:"Perpustakaan madrasah menerima sumbangan 240 buku pelajaran baru. Sebanyak 30 buku diletakkan di meja baca, sedangkan sisanya dimasukkan ke dalam 6 rak buku sama banyak. Jumlah buku yang tersusun pada setiap rak adalah ....",opts:["30 buku","35 buku","40 buku","45 buku"],key:[1]},
+{type:"single",text:"Bilangan-bilangan di bawah ini yang seluruhnya merupakan kelipatan dari bilangan 7 adalah ....",opts:["14, 21, 28, 36","14, 21, 28, 35","7, 15, 21, 28","21, 27, 35, 42"],key:[1]},
+{type:"single",text:"Ibu membeli 36 buah jeruk dan ingin memasukkannya ke dalam beberapa kantong plastik dengan jumlah yang sama banyak di setiap kantong tanpa tersisa. Banyak kantong plastik yang dapat digunakan Ibu (yang merupakan faktor dari 36) adalah ....",opts:["5 kantong","7 kantong","8 kantong","9 kantong"],key:[3]},
+{type:"single",text:"Panitia bakti sosial menyiapkan 48 buku tulis dan 60 pensil untuk dibagikan kepada anak-anak yatim dalam bentuk paket alat tulis. Setiap paket berisi buku tulis dan pensil dengan jumlah yang sama banyak. Jumlah paket terbanyak yang dapat dibuat panitia adalah ....",opts:["6 paket","8 paket","12 paket","24 paket"],key:[2]},
+{type:"single",text:"Di taman kota terdapat dua buah lampu hias berwarna merah dan biru. Lampu merah menyala setiap 6 detik sekali, sedangkan lampu biru menyala setiap 8 detik sekali. Jika pada pukul 19.00.00 kedua lampu menyala secara bersamaan, maka kedua lampu akan menyala bersama kembali setiap ....",opts:["14 detik","24 detik","36 detik","48 detik"],key:[1]},
+{type:"single",text:"Perhatikan bilangan pecahan 7/12! Angka yang menunjukkan penyebut pada pecahan tersebut adalah ....",opts:["5","7","12","19"],key:[2]},
+{type:"single",text:"Bentuk pecahan biasa yang paling tepat dari pecahan campuran 3 2/5 adalah ....",opts:["10/5","13/5","15/5","17/5"],key:[3]},
+{type:"single",text:"Perhatikan bagian yang diarsir pada dua gambar lingkaran berikut! Hubungan perbandingan nilai pecahan daerah yang diarsir antara Gambar A dan Gambar B yang tepat adalah ....",visual:`<svg class="diagram" width="360" height="190" viewBox="0 0 360 190" role="img" aria-label="Gambar A tiga perempat diarsir dan gambar B lima per delapan diarsir"><text x="85" y="18" text-anchor="middle" font-size="14">Gambar A</text><text x="265" y="18" text-anchor="middle" font-size="14">Gambar B</text><circle cx="85" cy="105" r="43" fill="#fff" stroke="#334155" stroke-width="2"/><path d="M85 62 A43 43 0 0 0 42 105 L85 105 Z M85 105 L85 148 A43 43 0 0 0 128 105 Z M85 105 L42 105 A43 43 0 0 0 85 148 Z" fill="#60a5fa"/><path d="M85 62V148 M42 105H128" stroke="#334155" stroke-width="1.5"/><circle cx="265" cy="105" r="43" fill="#fff" stroke="#334155" stroke-width="2"/><path d="M265 105 L265 62 A43 43 0 0 0 222.7 87.5 Z M265 105 L222.7 87.5 A43 43 0 0 0 222.7 122.5 Z M265 105 L222.7 122.5 A43 43 0 0 0 243.5 144.8 Z M265 105 L243.5 144.8 A43 43 0 0 0 286.5 144.8 Z M265 105 L286.5 144.8 A43 43 0 0 0 307.3 122.5 Z" fill="#60a5fa"/><path d="M265 62V148 M222.7 87.5L307.3 122.5 M222.7 122.5L307.3 87.5 M243.5 144.8L286.5 65.2" stroke="#334155" stroke-width="1.3"/></svg>`,opts:["3/4 < 5/8","3/4 > 5/8","3/4 = 5/8","1/4 > 5/8"],key:[1]},
+{type:"single",text:"Ibu memiliki persediaan tepung terigu sebanyak 3/4 kg. Sebanyak 2/5 kg tepung terigu tersebut digunakan Ibu untuk membuat kue bolu. Sisa tepung terigu yang dimiliki Ibu sekarang adalah ....",opts:["1/20 kg","5/20 kg","7/20 kg","11/20 kg"],key:[2]},
+{type:"single",text:"Sebuah penggaris berbentuk segitiga memiliki panjang sisi masing-masing 14 cm, 18 cm, dan 22 cm. Keliling penggaris segitiga tersebut adalah ....",opts:["44 cm","52 cm","54 cm","64 cm"],key:[2]},
+{type:"single",text:"Sebuah taplak meja berbentuk persegi memiliki panjang sisi 75 cm. Keliling taplak meja tersebut adalah ....",opts:["150 cm","225 cm","300 cm","375 cm"],key:[2]},
+{type:"single",text:"Perhatikan gambar denah taman yang berbentuk gabungan persegi panjang dan persegi berikut! Keliling seluruh bagian tepi luar taman tersebut adalah ....",visual:`<svg class="diagram" width="380" height="145" viewBox="0 0 380 145" role="img" aria-label="Taman gabungan persegi panjang 12 kali 8 meter dan persegi sisi 8 meter"><rect x="55" y="28" width="180" height="80" fill="#dbeafe" stroke="#334155" stroke-width="2"/><rect x="235" y="28" width="120" height="80" fill="#dcfce7" stroke="#334155" stroke-width="2"/><text x="145" y="70" text-anchor="middle" font-size="13">Persegi Panjang</text><text x="295" y="70" text-anchor="middle" font-size="13">Persegi</text><text x="145" y="20" text-anchor="middle" font-size="12">12 m</text><text x="295" y="20" text-anchor="middle" font-size="12">8 m</text><text x="145" y="125" text-anchor="middle" font-size="12">12 m</text><text x="295" y="125" text-anchor="middle" font-size="12">8 m</text><text x="42" y="70" text-anchor="end" font-size="12">8 m</text><text x="367" y="70" font-size="12">8 m</text></svg>`,opts:["40 m","56 m","64 m","72 m"],key:[1]},
+{type:"multi",text:"Perhatikan tabel data pengumpulan buku bacaan dari empat kelas berikut! Berdasarkan data pada tabel tersebut, manakah pernyataan yang benar? (Pilih dua jawaban yang benar)",stimulus:`<table class="statement-table"><tr><th>Kelas</th><th>Banyak Buku yang Dikumpulkan</th></tr><tr><td>Kelas IV-A</td><td>125 buku</td></tr><tr><td>Kelas IV-B</td><td>140 buku</td></tr><tr><td>Kelas V-A</td><td>155 buku</td></tr><tr><td>Kelas V-B</td><td>130 buku</td></tr></table>`,opts:["Jumlah buku yang dikumpulkan kelas IV-A dan IV-B adalah 265 buku.","Jumlah seluruh buku dari keempat kelas adalah 550 buku.","Jumlah buku kelas V-A dan V-B adalah 295 buku.","Selisih buku terbanyak dan tersedikit adalah 40 buku."],key:[0,1]},
+{type:"multi",text:"Regu Garuda berlatih pramuka setiap 4 hari sekali, sedangkan Regu Melati berlatih setiap 6 hari sekali. Pembina pramuka juga menyiapkan 24 bendera semaphore untuk dibagikan kepada beberapa kelompok secara merata. Berdasarkan permasalahan tersebut, manakah pernyataan yang benar? (Pilih dua jawaban yang benar)",opts:["Jika kedua regu berlatih bersama pada tanggal 2 Oktober, mereka akan berlatih bersama lagi pada tanggal 14 Oktober.","KPK dari jadwal latihan kedua regu (4 dan 6) adalah 24 hari.","Banyak kelompok yang dapat menerima pembagian 24 bendera sama banyak adalah 3, 4, 6, atau 8 kelompok.","Bilangan 5 merupakan salah satu faktor dari banyak bendera semaphore."],key:[0,2]},
+{type:"multi",text:"Ibu guru membeli 36 bolpoin dan 48 bungkus biskuit untuk dijadikan bingkisan hadiah bagi siswa berprestasi. Setiap bingkisan berisi bolpoin dan biskuit dengan jumlah yang sama banyak. Manakah pernyataan yang benar mengenai pembagian bingkisan tersebut? (Pilih dua jawaban yang benar)",opts:["Jumlah bingkisan terbanyak yang dapat dibuat ibu guru adalah 12 bingkisan.","Setiap bingkisan berisi 3 bolpoin dan 4 bungkus biskuit.","Jumlah bingkisan terbanyak yang dapat dibuat adalah 6 bingkisan.","Setiap bingkisan berisi 4 bolpoin dan 3 bungkus biskuit."],key:[0,1]},
+{type:"multi",text:"Kakak memiliki 1 loyang kue bolu utuh (bernilai 1 bagian). Sebanyak 1/4 bagian diberikan kepada adik dan 2/5 bagian diberikan kepada nenek. Manakah pernyataan yang benar mengenai bagian kue kakak? (Pilih dua jawaban yang benar)",opts:["Jumlah bagian kue yang dibagikan kepada adik dan nenek adalah 13/20 bagian.","Sisa kue bolu milik kakak sekarang adalah 7/20 bagian.","Jumlah bagian kue yang dibagikan adalah 3/9 bagian.","Sisa kue bolu milik kakak sekarang adalah 9/20 bagian."],key:[0,1]},
+{type:"multi",text:"Sebuah taman bermain terdiri atas sebuah persegi panjang berukuran panjang 10 m dan lebar 6 m yang salah satu sisi lebarnya (6 m) berimpit tepat dengan sebuah persegi bersisi 6 m. Manakah pernyataan yang benar mengenai keliling taman tersebut? (Pilih dua jawaban yang benar)",opts:["Keliling bangun persegi panjang sebelum digabung adalah 32 m.","Keliling bangun persegi sebelum digabung adalah 24 m.","Keliling taman setelah kedua bangun digabungkan adalah 56 m.","Keliling taman setelah kedua bangun digabungkan adalah 48 m."],key:[0,1]},
+{type:"category",text:"Perhatikan tabel tarif jalan tol untuk kendaraan Golongan I berikut! Berilah tanda centang pada kolom Benar atau Salah untuk setiap pernyataan di bawah ini!",stimulus:`<table class="statement-table"><tr><th>Ruas Jalan Tol (Golongan I)</th><th>Tarif Tol</th></tr><tr><td>Ngawi – Kertosono</td><td>Rp98.000,00</td></tr><tr><td>Kertosono – Mojokerto</td><td>Rp55.000,00</td></tr><tr><td>Mojokerto – Surabaya</td><td>Rp43.500,00</td></tr></table>`,statements:["Tarif tol ruas Ngawi – Kertosono lebih mahal Rp43.000,00 dibandingkan ruas Kertosono – Mojokerto.","Jumlah tarif tol dari Ngawi menuju Surabaya melalui ketiga ruas tersebut adalah Rp196.500,00.","Tarif tol termurah pada tabel di atas adalah ruas Kertosono – Mojokerto."],key:["B","B","S"]},
+{type:"category",text:"Sebuah yayasan sosial akan membagikan 24 kemeja dan 32 celana kepada sejumlah anak panti asuhan. Setiap anak mendapatkan kemeja dan celana dengan jumlah yang sama banyak. Berilah tanda centang pada kolom Benar atau Salah sesuai pernyataan berikut!",statements:["Jumlah anak terbanyak yang dapat menerima pembagian pakaian adalah 8 anak.","Setiap anak akan menerima 4 kemeja dan 3 celana.","Bilangan 8 merupakan faktor persekutuan terbesar (FPB) dari 24 dan 32."],key:["B","S","B"]},
+{type:"category",text:"Di MIN 1 Bojonegoro, ekstrakurikuler Drumband dilaksanakan setiap 6 hari sekali, sedangkan ekstrakurikuler Pencak Silat setiap 9 hari sekali. Berilah tanda centang pada kolom Benar atau Salah untuk pernyataan berikut!",statements:["Kedua kegiatan ekstrakurikuler tersebut dilaksanakan pada hari yang sama setiap 18 hari sekali.","Faktor persekutuan dari bilangan 6 dan 9 adalah 1 dan 3.","Kelipatan persekutuan terkecil (KPK) dari 6 dan 9 adalah 36."],key:["B","B","S"]},
+{type:"category",text:"Rani memiliki pita merah sepanjang 2 1/2 meter dan pita putih sepanjang 1 3/4 meter. Berilah tanda centang pada kolom Benar atau Salah mengenai ukuran pita Rani berikut!",statements:["Panjang pita merah Rani jika diubah menjadi pecahan biasa adalah 5/2 meter.","Jumlah panjang pita merah dan pita putih milik Rani seluruhnya adalah 4 1/4 meter.","Selisih panjang pita merah dan pita putih milik Rani adalah 1/2 meter."],key:["B","B","S"]},
+{type:"category",text:"Perhatikan gambar persegi panjang yang diketahui kelilingnya 56 cm dan panjangnya 18 cm berikut! Berilah tanda centang pada kolom Benar atau Salah untuk pernyataan di bawah ini!",visual:`<svg class="diagram" width="360" height="130" viewBox="0 0 360 130" role="img" aria-label="Persegi panjang keliling 56 cm dan panjang 18 cm"><text x="180" y="18" text-anchor="middle" font-size="13">p = 18 cm</text><rect x="75" y="30" width="210" height="72" fill="#fff7df" stroke="#334155" stroke-width="2"/><text x="180" y="70" text-anchor="middle" font-size="13">Keliling = 56 cm</text><text x="296" y="70" font-size="13">l = ?</text></svg>`,statements:["Setengah dari keliling persegi panjang tersebut (p + l) adalah 28 cm.","Lebar (l) persegi panjang tersebut adalah 10 cm.","Ukuran lebar persegi panjang tersebut lebih panjang dibandingkan ukuran panjangnya."],key:["B","B","S"]}
+];
+
+let answers = Array.from({length:25},()=>null);
+let flagged = new Set();
+let current = 0, secondsLeft = 75*60, timerHandle=null, identity={};
+const $ = id => document.getElementById(id);
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+$('identityForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('nama').value.trim(), nisn=$('nisn').value.trim(), token=$('token').value.trim();
+ if(token!=="YA3RRR"){$('loginError').textContent="Maaf, token yang Anda masukkan salah. Silakan ulangi Kembali.";return}
+ if(!name||!nisn)return;
+ identity={name,nisn};$('loginError').textContent="";
+ $('identitySummary').innerHTML=`<strong>Nama:</strong> ${escapeHTML(name)}<br><strong>NISN:</strong> ${escapeHTML(nisn)}`;
+ $('instructionModal').classList.add('show');
+});
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('startExam').addEventListener('click',()=>{
+ $('instructionModal').classList.remove('show');showScreen('exam');renderNav();renderQuestion();startTimer();
+});
+function isAnswered(i){const a=answers[i];return a!==null&&(Array.isArray(a)?a.length>0:true)}
+function renderNav(){
+ $('numberGrid').innerHTML=questions.map((q,i)=>`<button class="num ${isAnswered(i)?'answered':''} ${flagged.has(i)?'flagged':''} ${i===current?'current':''}" onclick="goTo(${i})">${i+1}</button>`).join('');
+}
+function goTo(i){current=i;renderQuestion();renderNav()}
+function renderQuestion(){
+ const q=questions[current], letters=['A','B','C','D'];
+ let html=`<div class="q-meta">SOAL ${current+1} DARI 25 • ${q.type==='single'?'PILIHAN GANDA':q.type==='multi'?'PILIHAN GANDA KOMPLEKS (MCMA)':'BENAR / SALAH'}</div>`;
+ if(q.stimulus)html+=`<div class="stimulus">${q.stimulus}</div>`;
+ html+=`<div class="question-text">${q.text}</div>`;
+ if(q.visual)html+=q.visual;
+ if(q.type==='single'||q.type==='multi'){
+  if(q.type==='multi')html+=`<div class="instruction">Pilih semua jawaban yang benar.</div>`;
+  html+='<div class="options">';
+  q.opts.forEach((opt,j)=>{const selected=q.type==='single'?answers[current]===j:Array.isArray(answers[current])&&answers[current].includes(j);
+   html+=`<div class="option ${selected?'selected':''}" role="button" tabindex="0" onclick="selectOption(${j})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption(${j})}"><span class="choice-mark ${q.type==='single'?'radio':'check'}">${q.type==='single'?letters[j]:(selected?'✓':'')}</span><span class="option-text">${opt}</span></div>`;
+  });html+='</div>';
+ }else{
+  html+=`<div class="instruction">Pilih Benar atau Salah untuk setiap pernyataan.</div><table class="statement-table"><thead><tr><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr></thead><tbody>`;
+  q.statements.forEach((s,j)=>{const val=answers[current]?.[j];html+=`<tr><td>${s}</td><td><input aria-label="Pernyataan ${j+1} Benar" type="radio" name="cat${j}" ${val==='B'?'checked':''} onchange="setCategory(${j},'B')"></td><td><input aria-label="Pernyataan ${j+1} Salah" type="radio" name="cat${j}" ${val==='S'?'checked':''} onchange="setCategory(${j},'S')"></td></tr>`});
+  html+='</tbody></table>';
+ }
+ html+=`<div class="actions"><button class="secondary" onclick="skipQuestion()">Lewati</button><div class="actions-right"><button class="secondary" onclick="toggleFlag()">${flagged.has(current)?'Hapus Ragu-ragu':'Ragu-ragu'}</button>${current===24?'<button class="finish" onclick="finishExam(false)">Selesai</button>':''}</div></div>`;
+ $('questionArea').innerHTML=html;
+}
+function selectOption(j){const q=questions[current];if(q.type==='single')answers[current]=j;else{let a=Array.isArray(answers[current])?[...answers[current]]:[];a=a.includes(j)?a.filter(x=>x!==j):[...a,j];answers[current]=a;}renderQuestion();renderNav()}
+function setCategory(j,v){if(!Array.isArray(answers[current]))answers[current]=[null,null,null];answers[current][j]=v;renderNav()}
+function skipQuestion(){if(current<24)goTo(current+1)}
+function toggleFlag(){if(flagged.has(current))flagged.delete(current);else flagged.add(current);renderQuestion();renderNav()}
+function startTimer(){timerHandle=setInterval(()=>{secondsLeft--;const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');$('timer').textContent=m+':'+s;if(secondsLeft<=0){clearInterval(timerHandle);finishExam(true)}},1000)}
+function finishExam(auto){
+ const unanswered=answers.filter((a,i)=>!isAnswered(i)|| (questions[i].type==='category'&&a.some(x=>x===null))).length;
+ if(!auto&&unanswered>0&&!confirm(`Masih ada ${unanswered} soal yang belum lengkap. Apakah Anda yakin ingin menyelesaikan ujian?`))return;
+ if(!auto&&!confirm('Apakah Anda yakin ingin mengakhiri ujian dan melihat nilai?'))return;
+ clearInterval(timerHandle);
+ let correct=0;
+ questions.forEach((q,i)=>{
+  const a=answers[i];
+  if(q.type==='single'){if(a===q.key[0])correct++}
+  else if(q.type==='multi'){if(Array.isArray(a)&&a.length===q.key.length&&q.key.every(k=>a.includes(k)))correct++}
+  else if(Array.isArray(a)&&a.length===3&&q.key.every((k,j)=>a[j]===k))correct++;
+ });
+ const score=(correct*100/25).toFixed(2).replace('.',',');
+ $('finalScore').textContent=score;$('resultName').textContent=`Nama: ${identity.name} • NISN: ${identity.nisn}`;
+ showScreen('result');
+}
+</script>
+</body>
+</html>
